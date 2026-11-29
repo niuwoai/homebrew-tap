@@ -1,19 +1,22 @@
 cask "willdeep-desktop" do
   version "0.166.0-rc2"
-  sha256 "ebb1dd1259f1de6e986bc524da7de9b06eecbfb8df35465d0e7b06dcad919aff"
+  sha256 :no_check
 
-  url "https://img.niuwoai.com/mac-apps/WillDeep-Desktop-#{version}-macOS-universal-notarized.dmg"
+  url "https://img.niuwoai.com/mac-apps/latest/WillDeep-Desktop.dmg"
   name "WillDeep Desktop"
   desc "Desktop workspace for local AI tasks"
   homepage "https://willdeep.com/products/mac/"
 
   livecheck do
-    skip "Release candidates are published as versioned desktop installers"
+    skip "The public installer URL always serves the current desktop release"
   end
 
   depends_on macos: :sonoma
 
-  app "WillDeep Desktop.app"
+  app "WillDeep Desktop.app", target: "WillDeep Desktop.app" do
+    print_installed_version command: %(defaults read "#{appdir}/WillDeep Desktop.app/Contents/Info" CFBundleShortVersionString)
+    verify_installed_version version.before_comma
+  end
 
   zap trash: "~/Library/Logs/WillDeep Desktop"
 end
