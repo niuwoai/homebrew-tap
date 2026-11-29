@@ -14,7 +14,8 @@ cask "willdeep-desktop" do
   depends_on macos: :sonoma
 
   app "WillDeep Desktop.app", target: "WillDeep Desktop.app" do
-    print_installed_version command: %(defaults read "#{appdir}/WillDeep Desktop.app/Contents/Info" CFBundleShortVersionString)
+    version_command = %Q(defaults read "#{appdir}/WillDeep Desktop.app/Contents/Info" CFBundleShortVersionString)
+    print_installed_version command: version_command
     verify_installed_version version.before_comma
   end
 
