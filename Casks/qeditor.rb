@@ -1,6 +1,6 @@
 cask "qeditor" do
-  version "2.6.0-rc1"
-  sha256 "1bff9907eaa8e6d6291533840c9fe6bd62ee3a06ed07220e940ed4ced3a168ea"
+  version "2.6.0-rc2"
+  sha256 "41a5d69ef72e431ef0c2505d433e0383f27ec6b33bd72d8fa30eb418595fe4c1"
 
   url "https://img.niuwoai.com/mac-apps/Qeditor-#{version}.dmg"
   name "MuseEditor"
