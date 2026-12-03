@@ -1,6 +1,6 @@
 cask "timebill" do
-  version "1.2.0-rc2"
-  sha256 "d5f8ff8d43d1529302e41b3d3933b1a3d6b3a1de4e19ef5e69c7e6ba89a0eed3"
+  version "1.2.0-rc3"
+  sha256 "dbe9dec8c012d0d99eef172cc986374fed5a535e4101ff9776501a5c374234c5"
 
   url "https://img.niuwoai.com/mac-apps/TimeBill-#{version}.dmg"
   name "TimeBill"
