@@ -1,5 +1,10 @@
 # Changelog
 
+## [QMailMate 5.5.0-rc4] - 2026-12-03
+
+### Fixed
+- Align the `qmailmate` cask with the official stable-channel appcast. Pin the SHA-256 of the notarized, versioned universal DMG (Build 124).
+
 ## [willdeep CLI 0.163.0-rc2] - 2026-11-27
 
 ### Changed
