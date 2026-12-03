@@ -28,7 +28,7 @@ The GUI applications are distributed as signed and notarized upstream DMG files.
 | `gitwise` | Cask | `2.12.0-rc4` |
 | `qmarkview` | Cask | `1.8.0-rc6` |
 | `qecho` | Cask | `2.6.0` |
-| `qmailmate` | Cask | `5.4.0-rc5` |
+| `qmailmate` | Cask | `5.5.0-rc4` |
 | `museterm` | Cask | `1.256.0-rc2` |
 | `bearcleaner` | Cask | `1.100.0-rc3` |
 
