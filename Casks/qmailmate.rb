@@ -1,6 +1,6 @@
 cask "qmailmate" do
-  version "5.4.0-rc8"
-  sha256 "3661aeabc611c8a568d9fb288c61f4555b1f0daeefb616ff23f9146ad99ce56f"
+  version "5.5.0-rc4"
+  sha256 "044d227dcbd7ca2a803f9b97adc0e8e6f022349c47c600754f6aa80ba912baad"
 
   url "https://img.niuwoai.com/mac-apps/QMailMate-#{version}.dmg"
   name "QMailMate"
