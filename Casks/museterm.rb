@@ -1,6 +1,6 @@
 cask "museterm" do
-  version "1.273.0-rc3"
-  sha256 "37f5775b6e9db6cb5b9b8022f01a672425e11f7a3cc6e4a94bd01577571127c0"
+  version "1.273.0"
+  sha256 "d26d748fcfd250dae9d27c1df0edf5c8de6764264ef649f3ea264d5357f60de8"
 
   url "https://img.niuwoai.com/mac-apps/MuseTerm-#{version}.dmg"
   name "MuseTerm"
