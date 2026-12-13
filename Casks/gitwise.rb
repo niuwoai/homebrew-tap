@@ -1,9 +1,9 @@
 cask "gitwise" do
-  version "2.12.0-rc4"
-  sha256 "ef2b5c2f0fdceb6248d6d1ee9525688ec2ebcbdb4d40358527c1cf4e73010f49"
+  version "2.13.0-rc2"
+  sha256 "c615c37c42420e9ce3da9d860a6dd1efcdadf31f0cf82a9bfa84dceb057f5ade"
 
-  url "https://img.niuwoai.com/mac-apps/GitWise-#{version}.dmg"
-  name "GitWise"
+  url "https://img.niuwoai.com/mac-apps/MuseGit-#{version}.dmg"
+  name "MuseGit"
   desc "Native Git client"
   homepage "https://some.im/zh/apps/gitwise"
 
@@ -14,5 +14,5 @@ cask "gitwise" do
 
   depends_on macos: :ventura
 
-  app "GitWise.app"
+  app "MuseGit.app"
 end
