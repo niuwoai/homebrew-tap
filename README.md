@@ -7,7 +7,7 @@ Homebrew formulas and casks for WillDeep and related macOS applications.
 ```bash
 brew tap niuwoai/tap
 brew install niuwoai/tap/willdeep-cli
-brew install --cask niuwoai/tap/willdeep
+brew install --cask niuwoai/tap/willdeep-desktop
 brew install --cask niuwoai/tap/qpic
 brew install --cask niuwoai/tap/museterm
 ```
@@ -21,7 +21,7 @@ The GUI applications are distributed as signed and notarized upstream DMG files.
 | Package | Type | Current version |
 | --- | --- | --- |
 | `willdeep-cli` | Formula | `0.163.0-rc2` |
-| `willdeep` | Cask | `1.428.0-rc5` |
+| `willdeep-desktop` | Cask | `0.188.3-rc1` |
 | `qpic` | Cask | `2.2.1-rc5` |
 | `timebill` | Cask | `1.0.30-rc37` |
 | `qeditor` | Cask | `2.3.0-rc18` |
@@ -40,9 +40,9 @@ Each definition pins an immutable versioned URL and SHA-256. When a release is p
 
 ```bash
 brew update
-brew audit --new --cask Casks/willdeep.rb
+brew audit --new --cask Casks/willdeep-desktop.rb
 brew audit --new --formula Formula/willdeep-cli.rb
-brew style --fix Casks/willdeep.rb Formula/willdeep-cli.rb
+brew style --fix Casks/willdeep-desktop.rb Formula/willdeep-cli.rb
 ```
 
 Do not point a definition at a mutable `latest` URL.
