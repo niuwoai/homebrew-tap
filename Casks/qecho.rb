@@ -1,6 +1,6 @@
 cask "qecho" do
-  version "2.6.0-rc23"
-  sha256 "c01a497b0ea9e4b8350a4f602d11dd9c1c23019119db22af26d416083d371533"
+  version "2.6.0-rc24"
+  sha256 "3bb25d17d681ed84adaee6df553d43bc021261094264835d55c685e463d681dc"
 
   url "https://github.com/xurenlu/fastv/releases/download/v#{version}/QEcho-#{version}.dmg"
   name "QEcho"
