@@ -1,5 +1,13 @@
 # Changelog
 
+## [willdeep CLI 0.195.0-rc1] - 2026-12-17
+
+### Changed
+- Update `willdeep-cli` to the [0.195.0-rc1 macOS universal archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.195.0-rc1). The SHA-256 matches the npm install manifest. Both Intel and Apple silicon slices contain the release commit `869a8e39`.
+
+### Fixed
+- Run the existing desktop cask audit against `willdeep-desktop` after the rename.
+
 ## [QMailMate 5.5.0-rc4] - 2026-12-03
 
 ### Fixed
