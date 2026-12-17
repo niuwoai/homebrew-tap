@@ -20,7 +20,7 @@ The GUI applications are distributed as signed and notarized upstream DMG files.
 
 | Package | Type | Current version |
 | --- | --- | --- |
-| `willdeep-cli` | Formula | `0.163.0-rc2` |
+| `willdeep-cli` | Formula | `0.195.0-rc1` |
 | `willdeep-desktop` | Cask | `0.188.3-rc1` |
 | `qpic` | Cask | `2.2.1-rc5` |
 | `timebill` | Cask | `1.0.30-rc37` |
@@ -36,14 +36,15 @@ VeilLink is intentionally excluded.
 
 ## Updating
 
-Each definition pins an immutable versioned URL and SHA-256. When a release is published, update the matching definition and run:
+Each definition pins an immutable versioned URL and SHA-256. Run checks against the updated tap installed by Homebrew.
 
 ```bash
-brew update
-brew audit --new --cask Casks/willdeep-desktop.rb
-brew audit --new --formula Formula/willdeep-cli.rb
-brew style --fix Casks/willdeep-desktop.rb Formula/willdeep-cli.rb
+brew audit --strict --online --cask niuwoai/tap/willdeep-desktop
+brew audit --strict --online --formula niuwoai/tap/willdeep-cli
+brew style Formula/willdeep-cli.rb Casks/*.rb
 ```
+
+The CI workflow audits the CLI and eight desktop casks online. A newer upstream release is advisory only for a cask identical to the event base, when it is the only issue and `brew livecheck` independently confirms the update. The first push of a branch uses its merge base with the default branch. A single curl (28) timeout with zero bytes received retries the affected cask's full strict online audit at most twice. Persistent timeouts, mixed errors, missing evidence and version mismatches in changed casks block the build. Run **Audit Homebrew packages** manually to enforce every version check, including updates to unchanged casks.
 
 Do not point a definition at a mutable `latest` URL.
 
