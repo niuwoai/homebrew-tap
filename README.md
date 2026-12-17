@@ -36,14 +36,15 @@ VeilLink is intentionally excluded.
 
 ## Updating
 
-Each definition pins an immutable versioned URL and SHA-256. When a release is published, update the matching definition and run:
+Each definition pins an immutable versioned URL and SHA-256. Run checks against the updated tap installed by Homebrew.
 
 ```bash
-brew update
-brew audit --new --cask Casks/willdeep-desktop.rb
-brew audit --new --formula Formula/willdeep-cli.rb
-brew style --fix Casks/willdeep-desktop.rb Formula/willdeep-cli.rb
+brew audit --strict --online --cask niuwoai/tap/willdeep-desktop
+brew audit --strict --online --formula niuwoai/tap/willdeep-cli
+brew style Formula/willdeep-cli.rb Casks/*.rb
 ```
+
+The CI workflow audits the CLI and eight desktop casks online. A newer upstream release is advisory only for a cask identical to the event base, when it is the only issue and `brew livecheck` independently confirms the update. Changed casks, missing evidence and all other failures block the build. Run **Audit Homebrew packages** manually to enforce every version check, including updates to unchanged casks.
 
 Do not point a definition at a mutable `latest` URL.
 

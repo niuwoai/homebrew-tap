@@ -3,24 +3,37 @@ name: Audit Homebrew packages
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   audit:
-    runs-on: macos-latest
+    # macos-latest 的 ARM64 池满载时会在分配机器前取消任务。
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
-      - name: Audit formula and casks
-        env:
-          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test audit policy
+        run: /usr/bin/ruby .github/scripts/test_audit_casks.rb
+      - name: Register this checkout on the temporary runner
         run: |
           brew tap niuwoai/tap "$GITHUB_WORKSPACE"
-          # 新版 Homebrew 加载第三方公式前要求显式信任；范围仅限临时 runner 中本次检出的 tap。
           brew trust --tap niuwoai/tap
-          # 不用 --new：它套用 homebrew-core/cask 的收录门槛（如 GitHub 知名度），
-          # 自有 tap 不需要；--strict --online 仍检查 URL、主页可达与规范。
-          brew audit --strict --online --formula niuwoai/tap/willdeep-cli
-          brew audit --strict --online --cask niuwoai/tap/willdeep-desktop niuwoai/tap/timebill niuwoai/tap/qeditor niuwoai/tap/gitwise niuwoai/tap/qmarkview niuwoai/tap/qecho niuwoai/tap/qmailmate niuwoai/tap/museterm
-          brew style Formula/willdeep-cli.rb Casks/*.rb
+          test "$(git -C "$(brew --repository niuwoai/tap)" rev-parse HEAD)" = "$(git rev-parse HEAD)"
+      - name: Check style
+        run: |
+          tap_path="$(brew --repository niuwoai/tap)"
+          brew style "$tap_path"/Formula/willdeep-cli.rb "$tap_path"/Casks/*.rb
+      - name: Audit CLI formula
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+        run: brew audit --strict --online --formula niuwoai/tap/willdeep-cli
+      - name: Audit desktop casks
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+          AUDIT_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: /usr/bin/ruby .github/scripts/audit_casks.rb

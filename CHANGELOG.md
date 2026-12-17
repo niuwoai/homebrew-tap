@@ -7,6 +7,7 @@
 
 ### Fixed
 - Run the existing desktop cask audit against `willdeep-desktop` after the rename.
+- Use the macOS 26 Intel runner after two ARM64 jobs expired without starting. Report newer upstream releases of unchanged casks as warnings only when `brew livecheck` independently confirms both versions. Changed packages and all other audit failures still block the build.
 
 ## [QMailMate 5.5.0-rc4] - 2026-12-03
 
