@@ -44,7 +44,7 @@ brew audit --strict --online --formula niuwoai/tap/willdeep-cli
 brew style Formula/willdeep-cli.rb Casks/*.rb
 ```
 
-The CI workflow audits the CLI and eight desktop casks online. A newer upstream release is advisory only for a cask identical to the event base, when it is the only issue and `brew livecheck` independently confirms the update. Changed casks, missing evidence and all other failures block the build. Run **Audit Homebrew packages** manually to enforce every version check, including updates to unchanged casks.
+The CI workflow audits the CLI and eight desktop casks online. A newer upstream release is advisory only for a cask identical to the event base, when it is the only issue and `brew livecheck` independently confirms the update. The first push of a branch uses its merge base with the default branch. Changed casks, missing evidence and all other failures block the build. Run **Audit Homebrew packages** manually to enforce every version check, including updates to unchanged casks.
 
 Do not point a definition at a mutable `latest` URL.
 

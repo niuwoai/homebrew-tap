@@ -15,6 +15,21 @@ module CaskAudit
 
   module_function
 
+  # GitHub sends an all-zero before SHA on the first push of a new branch.
+  def base_commit(env)
+    base = env['AUDIT_BASE']
+    return base unless base == '0' * 40 && env['GITHUB_EVENT_NAME'] == 'push'
+
+    default = env['DEFAULT_BRANCH']
+    return unless default && env['GITHUB_REF_TYPE'] == 'branch' && env['GITHUB_REF_NAME'] != default
+
+    sha, _, status = Open3.capture3('git', '-C', ROOT, 'merge-base', 'HEAD', "refs/remotes/origin/#{default}")
+    return sha.strip if status.success?
+
+    warn 'Missing merge base for new branch. All upstream version checks remain blocking.'
+    nil
+  end
+
   def unchanged?(base, file, audited_path)
     return false unless /\A[0-9a-f]{40}\z/.match?(base) && File.file?(audited_path)
 
@@ -24,10 +39,13 @@ module CaskAudit
 
   def newer_version?(name, current, latest)
     json, _, status = Open3.capture3('brew', 'livecheck', '--json', '--cask', "#{TAP}/#{name}")
-    return false unless status.success?
+    unless status.success?
+      warn "Cannot confirm upstream version of #{name} (livecheck exit #{status.exitstatus || 'interrupted'})"
+      return false
+    end
 
     results = JSON.parse(json)
-    return false unless results.is_a?(Array) && results.size == 1 && results.first['cask'] == name
+    return false unless results.is_a?(Array) && results.size == 1 && results.first.is_a?(Hash) && results.first['cask'] == name
 
     version = results.first['version']
     version.is_a?(Hash) && version.values_at('current', 'latest', 'outdated') == [current, latest, true]
@@ -71,6 +89,7 @@ module CaskAudit
 end
 
 if $PROGRAM_NAME == __FILE__
-  results = CaskAudit::CASKS.map { |name| CaskAudit.check(name, ENV['AUDIT_BASE']) }
+  base = CaskAudit.base_commit(ENV)
+  results = CaskAudit::CASKS.map { |name| CaskAudit.check(name, base) }
   exit 1 unless results.all?
 end

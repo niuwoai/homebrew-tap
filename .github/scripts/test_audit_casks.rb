@@ -19,6 +19,22 @@ class CaskAuditTest < Minitest::Test
     end
   end
 
+  def test_new_branch_compares_to_merge_base_only_for_first_push
+    env = { 'GITHUB_EVENT_NAME' => 'push', 'GITHUB_REF_TYPE' => 'branch', 'GITHUB_REF_NAME' => 'feature',
+            'DEFAULT_BRANCH' => 'main', 'AUDIT_BASE' => '0' * 40 }
+    compare = lambda do |*args|
+      assert_equal ['git', '-C', CaskAudit::ROOT, 'merge-base', 'HEAD', 'refs/remotes/origin/main'], args
+      [BASE + "\n", '', SUCCESS]
+    end
+    Open3.stub(:capture3, compare) do
+      assert_equal BASE, CaskAudit.base_commit(env)
+      assert_nil CaskAudit.base_commit(env.merge('GITHUB_REF_NAME' => 'main'))
+      assert_nil CaskAudit.base_commit(env.merge('GITHUB_REF_TYPE' => 'tag'))
+      assert_nil CaskAudit.base_commit('GITHUB_EVENT_NAME' => 'workflow_dispatch')
+      assert_equal 'b' * 40, CaskAudit.base_commit(env.merge('AUDIT_BASE' => 'b' * 40))
+    end
+  end
+
   def test_only_confirmed_updates_of_unchanged_casks_are_advisory
     assert_match(/1\.0-rc1/, advisory)
     assert advisory(summary: 'Error: 1 problem in 1 cask detected.')
