@@ -55,6 +55,39 @@ class CaskAuditTest < Minitest::Test
     refute CaskAudit.unchanged?('invalid', 'Casks/example.rb', PATH)
   end
 
+  TIMEOUT = "#{PATH}: * exception while auditing example: curl: (28) Operation timed out after 15002 milliseconds with 0 bytes received\n"
+  AUDIT_STATUS = Struct.new(:exitstatus) do
+    def success?
+      exitstatus == 0
+    end
+  end
+
+  def test_timeout_repeats_the_same_strict_check_and_requires_success
+    failure = [TIMEOUT, SUMMARY, AUDIT_STATUS.new(1)]
+    success = ['', '', AUDIT_STATUS.new(0)]
+    [[failure, success], [failure, failure, success], [failure, failure, failure],
+     [failure, ["#{PATH}: * SHA-256 mismatch", SUMMARY, AUDIT_STATUS.new(1)]]].each do |responses|
+      expected = responses.last.last.success?
+      run = lambda do |*args|
+        assert_equal %w[brew audit --strict --online --display-filename --cask niuwoai/tap/example], args
+        responses.shift || flunk('Too many retries')
+      end
+      capture_io do
+        Open3.stub(:capture3, run) { assert_equal expected, CaskAudit.check('example', BASE) }
+      end
+      assert_empty responses
+    end
+  end
+
+  def test_mixed_issues_and_other_failures_never_qualify_for_timeout_retry
+    refute CaskAudit.timeout_only?('example', TIMEOUT + MESSAGE, SUMMARY, 1)
+    refute CaskAudit.timeout_only?('example', TIMEOUT, "other failure\n#{SUMMARY}", 1)
+    refute CaskAudit.timeout_only?('other', TIMEOUT, SUMMARY, 1)
+    refute CaskAudit.timeout_only?('example', TIMEOUT.sub('0 bytes', '1 bytes'), SUMMARY, 1)
+    refute CaskAudit.timeout_only?('example', TIMEOUT, SUMMARY, nil)
+    refute CaskAudit.timeout_only?('example', MESSAGE, SUMMARY, 1)
+  end
+
   def test_version_confirmation_requires_same_package_and_exact_versions
     matches = lambda do |name, version|
       data = JSON.generate([{ cask: name, version: version }])

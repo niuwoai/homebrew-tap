@@ -68,9 +68,29 @@ module CaskAudit
     "#{name} is unchanged at #{match[3]}. Upstream now offers #{match[4]}."
   end
 
+  MAX_ATTEMPTS = 3
+
+  def timeout_only?(name, output, errors, code)
+    return false unless code == 1 && SUMMARY.match?(errors.strip)
+
+    issues = output.lines.grep(/: \* /)
+    token = Regexp.escape(name)
+    issues.one? && %r{\A.+/Casks/#{token}\.rb: \* exception while auditing #{token}: curl: \(28\) Operation timed out after \d+ milliseconds with 0 bytes received\z}.match?(issues.first.chomp)
+  end
+
+  def audit(name)
+    MAX_ATTEMPTS.times do |attempt|
+      result = Open3.capture3('brew', 'audit', '--strict', '--online', '--display-filename', '--cask', "#{TAP}/#{name}")
+      out, err, status = result
+      return result if attempt + 1 == MAX_ATTEMPTS || !timeout_only?(name, out, err, status.exitstatus)
+
+      warn "Zero-byte timeout auditing #{name}; retrying full audit (#{attempt + 2}/#{MAX_ATTEMPTS})"
+    end
+  end
+
   def check(name, base)
     puts "Auditing #{name}"
-    out, err, status = Open3.capture3('brew', 'audit', '--strict', '--online', '--display-filename', '--cask', "#{TAP}/#{name}")
+    out, err, status = audit(name)
     return true if status.success?
 
     message = advisory(name, base, out, err, status.exitstatus)
