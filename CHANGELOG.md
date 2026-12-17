@@ -1,5 +1,10 @@
 # Changelog
 
+## [willdeep CLI 0.196.0-rc1] - 2026-12-17
+
+### Changed
+- Update `willdeep-cli` to the [0.196.0-rc1 macOS universal archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.196.0-rc1). The release adds configurable attachment shortcuts (default `Ctrl+K`), improves prompt queue prioritization and bounded truncation recovery, and embeds commit `2192de72` across both `arm64` and `x86_64` slices with matching npm install manifest SHA-256.
+
 ## [willdeep CLI 0.195.0-rc2] - 2026-12-17
 
 ### Changed

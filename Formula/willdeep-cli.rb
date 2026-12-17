@@ -1,9 +1,9 @@
 class WilldeepCli < Formula
   desc "Command-line client and runtime tools for WillDeep"
   homepage "https://github.com/niuwoai/willdeep-cli"
-  url "https://github.com/niuwoai/willdeep-cli/releases/download/v0.195.0-rc2/willdeep-macos-universal.tar.gz"
-  version "0.195.0-rc2"
-  sha256 "66ed5493b867fc95676f8c4efb670ea0ed8e9736c7d7499e153560d7c31e555f"
+  url "https://github.com/niuwoai/willdeep-cli/releases/download/v0.196.0-rc1/willdeep-macos-universal.tar.gz"
+  version "0.196.0-rc1"
+  sha256 "68defb83948a96549c51246a7d0af15b0a9aa5381194259d0c7691be97d2d549"
   license "MIT"
 
   def install
