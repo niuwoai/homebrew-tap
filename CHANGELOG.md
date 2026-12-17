@@ -1,5 +1,10 @@
 # Changelog
 
+## [willdeep CLI 0.195.0-rc2] - 2026-12-17
+
+### Changed
+- Update `willdeep-cli` to the [0.195.0-rc2 macOS universal archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.195.0-rc2). The release adds a direct Automations entry in Settings and bundles Video Studio `0.63.0-rc1`.
+
 ## [willdeep CLI 0.195.0-rc1] - 2026-12-17
 
 ### Changed
