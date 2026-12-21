@@ -1,5 +1,11 @@
 # Changelog
 
+## [WillDeep CLI and Desktop 0.198.3] - 2026-12-22
+
+### Changed
+- Update `willdeep-cli` to the [0.198.3 macOS universal archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.198.3). Both slices contain release commit `51b18163`. The SHA-256 matches the npm install manifest. The formula now reports the Apache-2.0 license declared by this release.
+- Update `willdeep-desktop` to the [signed and notarized 0.198.3 DMG](https://img.niuwoai.com/mac-apps/WillDeep-Desktop-0.198.3-macOS-universal.dmg). The app and its bundled Runtime both support Apple silicon and Intel.
+
 ## [willdeep CLI 0.196.0-rc1] - 2026-12-17
 
 ### Changed
