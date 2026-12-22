@@ -1,5 +1,11 @@
 # Changelog
 
+## [WillDeep CLI and Desktop 0.198.4] - 2026-12-22
+
+### Changed
+- Update `willdeep-cli` to the [0.198.4 universal macOS archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.198.4).
+- Update `willdeep-desktop` to the signed and notarized 0.198.4 DMG. The app and bundled Runtime support Apple silicon and Intel.
+
 ## [WillDeep CLI and Desktop 0.198.3] - 2026-12-22
 
 ### Changed
