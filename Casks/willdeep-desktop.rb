@@ -1,6 +1,6 @@
 cask "willdeep-desktop" do
-  version "0.198.4"
-  sha256 "989dc1ea5ded7ae2a7684a4855411116317903321bb6ca3a504bbe9b287298ba"
+  version "0.201.0"
+  sha256 "be31f25c72a120fd74d69e430613d2f86f892c4e80e1c9ddf30154334134d475"
 
   url "https://img.niuwoai.com/mac-apps/WillDeep-Desktop-#{version}-macOS-universal.dmg"
   name "WillDeep Desktop"
