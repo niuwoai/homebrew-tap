@@ -1,5 +1,10 @@
 # Changelog
 
+## [WillDeep CLI 0.206.0] - 2026-12-29
+
+### Changed
+- Update `willdeep-cli` to the [0.206.0 universal macOS archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.206.0) from commit `668d1fa8`, with Magpie plugin support and AI planning for GitHub issue batches.
+
 ## [MuseTerm 1.280.0 homepage] - 2026-12-29
 
 ### Changed
