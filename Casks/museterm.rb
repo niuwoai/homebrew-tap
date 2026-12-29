@@ -5,7 +5,7 @@ cask "museterm" do
   url "https://img.niuwoai.com/mac-apps/MuseTerm-#{version}.dmg"
   name "MuseTerm"
   desc "Native terminal for projects and AI collaboration"
-  homepage "https://some.im/zh/apps"
+  homepage "https://museterm.app/"
 
   livecheck do
     url "https://some.im/api/v1/public/app-updates/appcast.xml?app_id=museterm&platform=macos&channel=stable"

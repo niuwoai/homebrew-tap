@@ -29,7 +29,7 @@ The GUI applications are distributed as signed and notarized upstream DMG files.
 | `qmarkview` | Cask | `1.8.0-rc6` |
 | `qecho` | Cask | `2.6.0` |
 | `qmailmate` | Cask | `5.5.0-rc4` |
-| `museterm` | Cask | `1.256.0-rc2` |
+| [`museterm`](https://museterm.app/) | Cask | `1.280.0` |
 | `bearcleaner` | Cask | `1.100.0-rc3` |
 
 VeilLink is intentionally excluded.

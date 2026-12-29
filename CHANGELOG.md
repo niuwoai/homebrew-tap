@@ -1,5 +1,10 @@
 # Changelog
 
+## [MuseTerm 1.280.0 homepage] - 2026-12-29
+
+### Changed
+- Link to the [MuseTerm website](https://museterm.app/) from the cask and installation table. The download and checksum are unchanged.
+
 ## [WillDeep CLI 0.204.0] - 2026-12-29
 
 ### Changed
