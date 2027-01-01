@@ -1,5 +1,10 @@
 # Changelog
 
+## [WillDeep CLI 0.212.0] - 2027-01-01
+
+### Changed
+- Update `willdeep-cli` to the [0.212.0 universal macOS archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.212.0) for Apple silicon and Intel.
+
 ## [WillDeep CLI 0.211.0] - 2026-12-31
 
 ### Changed
