@@ -4,6 +4,7 @@
 
 ### Changed
 - Update `willdeep-cli` to the [0.218.0-rc4 universal macOS archive](https://github.com/niuwoai/willdeep-cli/releases/tag/v0.218.0-rc4) for Apple silicon and Intel.
+- Preserve the release candidate suffix in Homebrew so a later stable version is recognized as an upgrade.
 
 ## [WillDeep CLI 0.212.0] - 2027-01-01
 
