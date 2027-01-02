@@ -20,7 +20,7 @@ The GUI applications are distributed as signed and notarized upstream DMG files.
 
 | Package | Type | Current version |
 | --- | --- | --- |
-| `willdeep-cli` | Formula | `0.212.0` |
+| `willdeep-cli` | Formula | `0.218.0-rc4` |
 | `willdeep-desktop` | Cask | `0.198.4` |
 | `qpic` | Cask | `2.2.1-rc5` |
 | `timebill` | Cask | `1.0.30-rc37` |
